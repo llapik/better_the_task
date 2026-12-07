@@ -290,3 +290,5 @@ html[data-mur-popup="phonk"] {
 [data-mur-popup="phonk"] .switch:checked { background: #d73b59; border-color: #ff8094; }
 
 .mur-admin-link {display:block; margin:12px 0 2px; text-align:center; color:inherit; font-size:12px}
+:is(#card-setting,#backdrop-setting) select {max-width:48%;padding:6px;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;font:inherit}
+:is(#card-setting,#backdrop-setting) option {color:CanvasText;background:Canvas}

@@ -8,7 +8,7 @@ const MurDesign = (() => {
   };
   function valid(data) {
     return ["group", "teacher"].every(key => /^#[0-9a-f]{6}$/i.test(data?.[key]?.color)
-      && ["glow", "grid", "plain"].includes(data[key].pattern));
+      && ["glow", "grid", "dots", "stripes", "plain"].includes(data[key].pattern));
   }
   return { repo, path, raw, defaults, valid };
 })();

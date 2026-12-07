@@ -1,12 +1,19 @@
 const MurPlanner = (() => {
   const root = document.documentElement;
   const context = MurPreferences.contextFor(new URL(location.href));
+  let sharedPattern;
+  let personalPattern = "shared";
+  function setBackdrop(pattern) {
+    personalPattern = pattern;
+    root.dataset.murBackdrop = pattern === "shared" ? sharedPattern : pattern;
+  }
   if (context.schedule) {
     const profile = context.phonk ? "teacher" : "group";
     function decorate(design) {
       const settings = (MurDesign.valid(design) ? design : MurDesign.defaults)[profile];
       root.style.setProperty("--mur-community-color", settings.color);
-      root.dataset.murBackdrop = settings.pattern;
+      sharedPattern = settings.pattern;
+      setBackdrop(personalPattern);
     }
     decorate();
     chrome.storage.local.get("design").then(({ design }) => decorate(design));
@@ -16,17 +23,29 @@ const MurPlanner = (() => {
     chrome.runtime.sendMessage({ type: "mur:design" }).catch(() => {});
   }
 
-  function mount(heading, context) {
-    const panel = document.createElement("details");
+  function mount(context) {
+    const dock = document.createElement("div");
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "mur-diary-trigger";
+    trigger.textContent = "▦  Ежедневник";
+    trigger.setAttribute("aria-label", "Ежедневник — календарь и заметки");
+    const panel = document.createElement("section");
+    panel.popover = "auto";
+    panel.id = "mur-diary-panel";
+    trigger.popoverTargetElement = panel;
+    panel.setAttribute("aria-labelledby", "mur-diary-title");
     panel.className = "mur-planner";
-    panel.innerHTML = `<summary>Календарь и заметки</summary>
+    panel.innerHTML = `<header><h2 id="mur-diary-title">Календарь и заметки</h2><button type="button" class="mur-close" aria-label="Закрыть ежедневник">×</button></header>
       <div class="mur-notebook"><label>Дата<input type="date" required></label>
       <div class="mur-writing"><label>Личная заметка<textarea rows="3" maxlength="4000" placeholder="Что взять с собой на пары?"></textarea></label>
       <div class="mur-actions"><button type="button">Сохранить</button><span role="status"></span></div></div></div>`;
-    heading.after(panel);
+    dock.append(trigger, panel);
+    document.body.append(dock);
+    panel.querySelector(".mur-close").addEventListener("click", () => panel.hidePopover());
     const date = panel.querySelector("input");
     const note = panel.querySelector("textarea");
-    const save = panel.querySelector("button");
+    const save = panel.querySelector(".mur-actions button");
     const status = panel.querySelector("[role=status]");
     const days = [...document.querySelectorAll(".public-day")];
     const today = new Date();
@@ -81,7 +100,7 @@ const MurPlanner = (() => {
       } finally { date.disabled = false; }
     });
     load();
-    return panel;
+    return dock;
   }
-  return { mount };
+  return { mount, setBackdrop };
 })();

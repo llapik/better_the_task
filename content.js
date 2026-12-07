@@ -53,11 +53,14 @@
   }
 
   function apply(preferences) {
-    if (heading && preferences.enabled && !planner) planner = MurPlanner.mount(heading, context);
+    if (heading && preferences.enabled && !planner) planner = MurPlanner.mount(context);
     if (!preferences.enabled && planner) {
       planner.remove();
       planner = null;
     }
+    if (context.schedule) MurPlanner.setBackdrop(preferences.backdrop);
+    if (preferences.enabled && context.schedule) root.dataset.murCards = preferences.cards;
+    else delete root.dataset.murCards;
     const showTeacher = preferences.enabled && context.phonk && heading;
     if (showTeacher && !unmountTeacher) unmountTeacher = MurTeacher.mount(heading);
     if (!showTeacher && unmountTeacher) {

@@ -54,6 +54,8 @@ const MurPreferences = (() => {
       enabled: typeof saved?.enabled === "boolean" ? saved.enabled : context.enabledByDefault,
       theme: context.phonk ? "phonk" : themes.includes(saved?.theme) ? saved.theme : "peach",
       cats: context.phonk ? "off" : catModes.includes(saved?.cats) ? saved.cats : baseCats,
+      backdrop: ["glow", "grid", "dots", "stripes", "plain"].includes(saved?.backdrop) ? saved.backdrop : "shared",
+      cards: ["soft", "lined"].includes(saved?.cards) ? saved.cards : "theme",
       compact: context.schedule && saved?.compact === true,
       rails: context.phonk && saved?.rails !== false
     };

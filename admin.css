@@ -16,3 +16,5 @@ h2,article p {margin:0}
 form p {font-size:14px}
 button {cursor:pointer}button:disabled {opacity:.55}
 #submit {background:#553749;color:white}
+#preview[data-pattern=dots] {background-image:radial-gradient(circle,var(--wash) 1.4px,transparent 1.7px);background-size:18px 18px}
+#preview[data-pattern=stripes] {background-image:repeating-linear-gradient(135deg,transparent 0 16px,var(--wash) 16px 18px)}

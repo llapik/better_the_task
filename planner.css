@@ -8,9 +8,36 @@ html[data-mur-page="schedule"]:not([data-mur-theme="site"])[data-mur-backdrop="g
   background-image: linear-gradient(var(--wash) 1px,transparent 1px),linear-gradient(90deg,var(--wash) 1px,transparent 1px);
   background-size: 44px 44px;
 }
-.mur-planner { background:var(--mur-surface,Canvas); color:var(--mur-ink,CanvasText); border:1px solid var(--mur-line,#8886); border-radius:16px; margin:12px 0; overflow:hidden; min-width:0 }
-.mur-planner summary {cursor:pointer; padding:14px 20px; font-weight:650; border-inline-start:4px solid var(--mur-community-color)}
-.mur-notebook {display:grid;grid-template-columns:minmax(145px,1fr) 2fr;gap:18px;padding:4px 20px 18px}
+html[data-mur-page="schedule"]:not([data-mur-theme="site"])[data-mur-backdrop="dots"] .schedule-page {
+  background-image: radial-gradient(circle, color-mix(in srgb,var(--mur-community-color) 46%,transparent) 1.3px,transparent 1.6px);
+  background-size:18px 18px;
+}
+html[data-mur-page="schedule"]:not([data-mur-theme="site"])[data-mur-backdrop="stripes"] .schedule-page {
+  background-image: repeating-linear-gradient(135deg,transparent 0 16px,color-mix(in srgb,var(--mur-community-color) 16%,transparent) 16px 18px);
+}
+html[data-mur-cards="soft"] .schedule-page main .public-lesson:not(.public-lesson-gap) {
+  border-radius:18px; box-shadow:0 3px 12px color-mix(in srgb,var(--mur-community-color) 20%,transparent);
+}
+html[data-mur-cards="lined"] .schedule-page main .public-lesson:not(.public-lesson-gap) {
+  border-inline-start:4px solid var(--mur-community-color);border-radius:6px;
+}
+.mur-diary-trigger,.mur-planner {
+  position:fixed; color:var(--mur-ink,CanvasText);background:var(--mur-surface,Canvas);
+  border:1px solid var(--mur-line,#8888);box-shadow:0 8px 32px #0002;
+}
+.mur-diary-trigger {
+  inset:auto max(14px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) auto;
+  z-index:1000;border-radius:30px;padding:9px 15px;font:600 14px/1.4 system-ui;cursor:pointer;
+}
+.mur-planner {
+  inset:auto max(12px,env(safe-area-inset-right)) calc(64px + env(safe-area-inset-bottom)) auto;
+  box-sizing:border-box;width:min(360px,calc(100vw - 24px));max-height:calc(100dvh - 90px);
+  margin:0;border-radius:18px;padding:0;overflow:auto;
+}
+.mur-planner header {display:flex;align-items:center;justify-content:space-between;padding:16px 18px 10px;gap:8px}
+.mur-planner h2 {margin:0;font:650 19px/1.25 system-ui}
+.mur-close {cursor:pointer;border:0;background:transparent;color:inherit;font-size:22px;padding:4px 8px}
+.mur-notebook {display:grid;gap:14px;padding:4px 18px 18px}
 .mur-notebook label {display:grid;gap:7px;align-content:start;font-size:14px;font-weight:600}
 .mur-notebook :is(input,textarea) {box-sizing:border-box;width:100%;min-width:0;padding:9px;border:1px solid var(--mur-line,#8888);border-radius:8px;background:var(--mur-paper,Canvas);color:inherit;font:inherit}
 .mur-notebook textarea {resize:vertical}

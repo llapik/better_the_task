@@ -11,6 +11,8 @@ function render(settings) {
   form.elements.theme.value = settings.theme;
   form.elements.cats.value = settings.cats;
   form.elements.compact.checked = settings.compact;
+  form.elements.backdrop.value = settings.backdrop;
+  form.elements.cards.value = settings.cards;
   form.elements.rails.checked = settings.rails;
   preferences.disabled = !settings.enabled;
 }
@@ -65,6 +67,8 @@ async function start() {
     document.querySelector("#page-note").textContent = "Фонк-оформление";
   }
   document.querySelector("#paw-setting").hidden = !context.schedule;
+  document.querySelector("#backdrop-setting").hidden = !context.schedule;
+  document.querySelector("#card-setting").hidden = !context.schedule;
   document.querySelector("#compact-setting").hidden = !context.schedule;
   document.querySelector("#other-theme-note").hidden =
     context.schedule || context.label === "Выбор группы";
@@ -75,6 +79,8 @@ async function start() {
     const settings = {
       enabled: form.elements.enabled.checked,
       theme: form.elements.theme.value,
+      backdrop: form.elements.backdrop.value,
+      cards: form.elements.cards.value,
       cats: form.elements.cats.value,
       compact: form.elements.compact.checked,
       rails: form.elements.rails.checked
