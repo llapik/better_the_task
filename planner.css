@@ -44,3 +44,13 @@ html[data-mur-cards="lined"] .schedule-page main .public-lesson:not(.public-less
 .mur-actions {display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:13px}
 .mur-actions button {border:0;border-radius:8px;padding:8px 14px;background:var(--mur-accent,#714a62);color:var(--mur-on-accent,white);cursor:pointer}
 @media(max-width:600px){.mur-notebook{grid-template-columns:1fr}}
+@media screen {
+  html[data-mur-photo][data-mur-page="schedule"] body.schedule-page main .schedule-heading {
+    box-sizing:border-box; min-height:clamp(144px,18vw,260px);
+    padding:clamp(18px,3vw,40px); border-radius:18px;
+    background:linear-gradient(90deg,#19131bea 0%,#19131bc4 34%,#19131b26 80%), var(--mur-banner-image) center / cover no-repeat, #332933;
+  }
+  html[data-mur-photo][data-mur-page="schedule"] body.schedule-page main .schedule-heading::before,
+  html[data-mur-photo][data-mur-page="schedule"] body.schedule-page main .schedule-heading::after {content:none}
+  html[data-mur-photo][data-mur-page="schedule"] body.schedule-page main .schedule-heading :is(h1,.eyebrow,p) {color:#fff;text-shadow:0 1px 5px #17121c}
+}

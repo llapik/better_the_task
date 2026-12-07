@@ -292,3 +292,5 @@ html[data-mur-popup="phonk"] {
 .mur-admin-link {display:block; margin:12px 0 2px; text-align:center; color:inherit; font-size:12px}
 :is(#card-setting,#backdrop-setting) select {max-width:48%;padding:6px;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;font:inherit}
 :is(#card-setting,#backdrop-setting) option {color:CanvasText;background:Canvas}
+#banner-setting select,.banner-upload input {max-width:100%;font:inherit}
+.banner-upload {display:grid;gap:4px;margin-top:8px;font-size:12px}

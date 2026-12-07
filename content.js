@@ -58,7 +58,10 @@
       planner.remove();
       planner = null;
     }
-    if (context.schedule) MurPlanner.setBackdrop(preferences.backdrop);
+    if (context.schedule) {
+      MurPlanner.setBackdrop(preferences.backdrop);
+      MurPlanner.setBanner(preferences.banner);
+    }
     if (preferences.enabled && context.schedule) root.dataset.murCards = preferences.cards;
     else delete root.dataset.murCards;
     const showTeacher = preferences.enabled && context.phonk && heading;

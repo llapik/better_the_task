@@ -9,6 +9,10 @@ function render() {
   byId("color").value = settings.color;
   byId("pattern").value = settings.pattern;
   const preview = byId("preview");
+  const banner = settings.banner ?? (teacher ? "theme" : "cat");
+  byId("banner").querySelector('[value="upload"]').hidden = !MurBanner.uploaded(banner);
+  byId("banner").value = MurBanner.uploaded(banner) ? "upload" : banner;
+  MurBanner.paint(preview.querySelector("article"), banner === "theme" && teacher ? "tokyo" : banner);
   preview.dataset.pattern = settings.pattern;
   preview.style.setProperty("--tint", settings.color);
   preview.style.setProperty("--wash", settings.color + "40");
@@ -17,7 +21,7 @@ function render() {
   byId("sample").textContent = teacher ? "Стихнин А. Д." : "ИС-III-2";
 }
 function lock(busy) {
-  for (const id of ["profile", "color", "pattern", "reload"]) byId(id).disabled = busy;
+  for (const id of ["profile", "color", "pattern", "banner", "banner-file", "reload"]) byId(id).disabled = busy;
   byId("submit").disabled = busy || !sha;
 }
 async function load() {
@@ -38,7 +42,18 @@ async function load() {
   } finally { lock(false); }
 }
 byId("profile").onchange = render;
-for (const field of ["color", "pattern"]) {
+byId("banner-file").onchange = async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  lock(true);
+  try {
+    draft[byId("profile").value].banner = await MurBanner.read(file);
+    render();
+    byId("status").textContent = "Фото готово к публикации.";
+  } catch (error) { byId("status").textContent = error.message; }
+  finally { event.target.value = ""; lock(false); }
+};
+for (const field of ["color", "pattern", "banner"]) {
   byId(field).oninput = () => { draft[byId("profile").value][field] = byId(field).value; render(); };
 }
 byId("reload").onclick = load;

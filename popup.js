@@ -5,8 +5,12 @@ const preferences = document.querySelector("#preferences");
 const saveStatus = document.querySelector("#save-status");
 const reset = document.querySelector("#reset");
 let revision = 0;
+let photo;
 
 function render(settings) {
+  photo = MurBanner.uploaded(settings.banner) ? settings.banner : null;
+  form.elements.banner.querySelector('[value="upload"]').hidden = !photo;
+  form.elements.banner.value = photo ? "upload" : settings.banner;
   form.elements.enabled.checked = settings.enabled;
   form.elements.theme.value = settings.theme;
   form.elements.cats.value = settings.cats;
@@ -68,6 +72,7 @@ async function start() {
   }
   document.querySelector("#paw-setting").hidden = !context.schedule;
   document.querySelector("#backdrop-setting").hidden = !context.schedule;
+  document.querySelector("#banner-setting").hidden = !context.schedule;
   document.querySelector("#card-setting").hidden = !context.schedule;
   document.querySelector("#compact-setting").hidden = !context.schedule;
   document.querySelector("#other-theme-note").hidden =
@@ -75,10 +80,24 @@ async function start() {
   document.querySelector("#notice").hidden = true;
   form.hidden = false;
 
+  const file = document.querySelector("#banner-file");
+  file.addEventListener("change", async event => {
+    event.stopPropagation();
+    if (!file.files.length) return;
+    form.elements.banner.disabled = file.disabled = reset.disabled = true;
+    try {
+      photo = await MurBanner.read(file.files[0]);
+      form.elements.banner.querySelector('[value="upload"]').hidden = false;
+      form.elements.banner.value = "upload";
+      form.elements.banner.dispatchEvent(new Event("change", { bubbles: true }));
+    } catch (error) { saveStatus.textContent = error.message; reset.disabled = false; }
+    finally { form.elements.banner.disabled = file.disabled = false; file.value = ""; }
+  });
   form.addEventListener("change", () => {
     const settings = {
       enabled: form.elements.enabled.checked,
       theme: form.elements.theme.value,
+      banner: form.elements.banner.value === "upload" ? photo : form.elements.banner.value,
       backdrop: form.elements.backdrop.value,
       cards: form.elements.cards.value,
       cats: form.elements.cats.value,
