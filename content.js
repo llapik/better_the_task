@@ -98,15 +98,20 @@
     if (message?.type === "mur:context") sendResponse(context);
   });
 
-  let receivedChange = false;
+  let revision = 0;
+  const builtInDefault = context.enabledByDefault;
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === "local" && changes[context.key]) {
-      receivedChange = true;
-      apply(MurPreferences.normalize(changes[context.key].newValue, context));
-    }
+    if (area === "local" && (changes[context.key] || changes.design)) refreshPreferences();
   });
 
-  MurPreferences.read(context).then((preferences) => {
-    if (!receivedChange) apply(preferences);
-  }).catch(() => {});
+  async function refreshPreferences() {
+    const request = ++revision;
+    const fresh = { ...context, enabledByDefault: builtInDefault };
+    const preferences = await MurPreferences.read(fresh);
+    if (request === revision) {
+      context.enabledByDefault = fresh.enabledByDefault;
+      apply(preferences);
+    }
+  }
+  refreshPreferences().catch(() => {});
 })();

@@ -22,7 +22,8 @@ const MurPlanner = (() => {
   if (context.schedule) {
     const profile = context.phonk ? "teacher" : "group";
     function decorate(design) {
-      const settings = (MurDesign.valid(design) ? design : MurDesign.defaults)[profile];
+      const source = MurDesign.valid(design) ? design : MurDesign.defaults;
+      const settings = { ...source[profile], ...source.pages?.[context.key] };
       root.style.setProperty("--mur-community-color", settings.color);
       sharedWallpaper = settings.wallpaper ?? "theme";
       setWallpaper(personalWallpaper);

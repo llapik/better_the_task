@@ -2,10 +2,40 @@ const byId = id => document.getElementById(id);
 const { repo, path, defaults, valid } = MurDesign;
 const endpoint = "https://api.github.com/repos/" + repo + "/contents/" + path;
 let draft = structuredClone(defaults);
+let published;
 let sha;
+let target;
+function isTarget() { return byId("profile").value === "page"; }
+function values() {
+  if (!isTarget()) return draft[byId("profile").value];
+  return { ...draft[target.phonk ? "teacher" : "group"], ...draft.pages?.[target.key] };
+}
+function edit(field, value) {
+  if (isTarget()) {
+    draft.pages ??= {};
+    draft.pages[target.key] ??= {};
+    draft.pages[target.key][field] = value;
+  } else draft[byId("profile").value][field] = value;
+}
+function selectTarget(link) {
+  target = MurDesign.target(link);
+  const select = byId("profile");
+  select.querySelector('[value="page"]')?.remove();
+  const identity = target.label === "Преподаватель" ? decodeURIComponent(target.key.split("?")[1]) : target.label;
+  select.add(new Option("Только это расписание · " + identity, "page"));
+  select.value = "page";
+  render();
+}
+byId("target-form").onsubmit = event => {
+  event.preventDefault();
+  try {
+    selectTarget(byId("target-url").value.trim());
+    byId("target-error").textContent = "";
+  } catch (error) { byId("target-error").textContent = error.message; }
+};
 function render() {
-  const teacher = byId("profile").value === "teacher";
-  const settings = draft[byId("profile").value];
+  const teacher = isTarget() ? target.phonk : byId("profile").value === "teacher";
+  const settings = values();
   byId("color").value = settings.color;
   byId("pattern").value = settings.pattern;
   const preview = byId("preview");
@@ -22,10 +52,10 @@ function render() {
   preview.style.setProperty("--wash", settings.color + "40");
   preview.style.setProperty("--base", teacher ? "#211a24" : "#f3e7df");
   preview.style.setProperty("--ink", teacher ? "#fff2fa" : "#362822");
-  byId("sample").textContent = teacher ? "Стихнин А. Д." : "ИС-III-2";
+  byId("sample").textContent = isTarget() ? target.label : teacher ? "Стихнин А. Д." : "ИС-III-2";
 }
 function lock(busy) {
-  for (const id of ["profile", "color", "pattern", "banner", "banner-file", "wallpaper", "wallpaper-file", "reload"]) byId(id).disabled = busy;
+  for (const id of ["target-url", "open-target", "profile", "color", "pattern", "banner", "banner-file", "wallpaper", "wallpaper-file", "reload"]) byId(id).disabled = busy;
   byId("submit").disabled = busy || !sha;
 }
 async function load() {
@@ -34,8 +64,14 @@ async function load() {
     const response = await fetch(endpoint + "?ref=main", { cache: "no-store" });
     if (!response.ok) throw Error();
     const file = await response.json();
-    const design = JSON.parse(atob(file.content));
+    let design;
+    if (file.encoding === "none") {
+      const raw = await fetch(file.git_url, { headers: { Accept: "application/vnd.github.raw+json" } });
+      if (!raw.ok) throw Error();
+      design = await raw.json();
+    } else design = JSON.parse(atob(file.content));
     if (!valid(design)) throw Error();
+    published = structuredClone(design);
     draft = design;
     sha = file.sha;
     render();
@@ -52,7 +88,7 @@ for (const field of ["banner", "wallpaper"]) {
     if (!file) return;
     lock(true);
     try {
-      draft[byId("profile").value][field] = await MurBanner.read(file);
+      edit(field, await MurBanner.read(file));
       render();
       byId("status").textContent = "Фото готово к публикации.";
     } catch (error) { byId("status").textContent = error.message; }
@@ -60,12 +96,17 @@ for (const field of ["banner", "wallpaper"]) {
   };
 }
 for (const field of ["color", "pattern", "banner", "wallpaper"]) {
-  byId(field).oninput = () => { draft[byId("profile").value][field] = byId(field).value; render(); };
+  byId(field).oninput = () => { edit(field, byId(field).value); render(); };
 }
 byId("reload").onclick = load;
 byId("publish").onsubmit = async event => {
   event.preventDefault();
   if (!sha) return;
+  const update = structuredClone(published);
+  if (isTarget()) {
+    update.pages ??= {};
+    update.pages[target.key] = draft.pages?.[target.key] ?? {};
+  } else update[byId("profile").value] = draft[byId("profile").value];
   lock(true);
   const token = byId("token").value.trim();
   byId("token").value = "";
@@ -74,7 +115,7 @@ byId("publish").onsubmit = async event => {
       method: "PUT",
       headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
       body: JSON.stringify({ branch: "main", message: "Обновить оформление расписания", sha,
-        content: btoa(JSON.stringify(draft, null, 2) + "\n") })
+        content: btoa(JSON.stringify(update, null, 2) + "\n") })
     });
     if (!response.ok) {
       if (response.status === 409) {
@@ -84,10 +125,17 @@ byId("publish").onsubmit = async event => {
       throw Error("GitHub отклонил публикацию (" + response.status + "). Проверь права токена и доступ к main.");
     }
     sha = (await response.json()).content.sha;
-    await chrome.storage.local.set({ design: draft, designChecked: Date.now() });
+    published = structuredClone(update);
+    await chrome.storage.local.set({ design: update, designChecked: Date.now() });
     byId("status").textContent = "Оформление опубликовано.";
   } catch (error) { byId("status").textContent = error.message; }
   finally { lock(false); }
 };
+const initialTarget = new URL(location.href).searchParams.get("schedule");
+if (initialTarget) {
+  byId("target-url").value = initialTarget;
+  try { selectTarget(initialTarget); }
+  catch (error) { byId("target-error").textContent = error.message; }
+}
 render();
 load();

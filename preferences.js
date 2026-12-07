@@ -64,7 +64,8 @@ const MurPreferences = (() => {
   }
 
   async function read(context) {
-    const values = await chrome.storage.local.get(context.key);
+    const values = await chrome.storage.local.get([context.key, "design"]);
+    context.enabledByDefault = context.enabledByDefault || !!values.design?.pages?.[context.key];
     return normalize(values[context.key], context);
   }
 

@@ -65,6 +65,15 @@ async function start() {
     return;
   }
 
+  if (context.schedule && context.key.includes("?")) {
+    const editor = document.querySelector(".mur-admin-link");
+    const schedule = new URL(context.key.slice(4), "https://odinochnek.ru");
+    if (schedule.searchParams.has("teacher_id") && context.label !== "Преподаватель") {
+      schedule.searchParams.set("teacher", context.label);
+    }
+    editor.href = "admin.html?schedule=" + encodeURIComponent(schedule.href);
+    editor.textContent = "Редактировать это расписание ↗";
+  }
   document.querySelector("#page-label").textContent = context.label;
   document.querySelector("#palette-setting").hidden = context.phonk;
   document.querySelector("#cat-setting").hidden = context.phonk;
