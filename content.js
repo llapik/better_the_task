@@ -7,6 +7,7 @@
   let sticker;
   let petTimer;
   let unmountTeacher;
+  let planner;
 
   function makeSticker() {
     const button = document.createElement("button");
@@ -52,6 +53,11 @@
   }
 
   function apply(preferences) {
+    if (heading && preferences.enabled && !planner) planner = MurPlanner.mount(heading, context);
+    if (!preferences.enabled && planner) {
+      planner.remove();
+      planner = null;
+    }
     const showTeacher = preferences.enabled && context.phonk && heading;
     if (showTeacher && !unmountTeacher) unmountTeacher = MurTeacher.mount(heading);
     if (!showTeacher && unmountTeacher) {

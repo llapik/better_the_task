@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Муррасписание · Редактор оформления</title>
+<link rel="stylesheet" href="admin.css"><script defer src="design.js"></script><script defer src="admin.js"></script>
+<main><header><small>Муррасписание</small><h1>Редактор оформления</h1></header>
+<section><div class="fields">
+<label>Расписание<select id="profile"><option value="group">Группы и другие расписания</option><option value="teacher">Стихнин А. Д.</option></select></label>
+<label>Рисунок фона<select id="pattern"><option value="glow">Мягкий свет</option><option value="grid">Клетка</option><option value="plain">Исходный фон темы</option></select></label>
+<label>Оттенок фона<input type="color" id="color"></label></div>
+<div id="preview"><article><small>Предпросмотр</small><h2 id="sample"></h2><p>09:00 — 10:30</p></article></div></section>
+<form id="publish"><h2>Общее оформление</h2>
+<p>После публикации пользователи увидят фон при следующем открытии расписания. Кэш обновляется раз в пять минут.</p>
+<label>Токен GitHub<input type="password" id="token" autocomplete="off" required></label>
+<p>Подойдёт fine-grained token с доступом к этому репозиторию и правом Contents → Read and write. Токен используется только для запроса к GitHub.</p>
+<button id="submit" disabled>Опубликовать</button> <button type="button" id="reload">Загрузить с GitHub</button>
+<p role="status" id="status"></p></form></main></html>

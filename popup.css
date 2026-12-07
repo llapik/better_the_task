@@ -288,3 +288,5 @@ html[data-mur-popup="phonk"] {
 [data-mur-popup="phonk"] .page-setting { background: #2b1d28; }
 [data-mur-popup="phonk"] .switch { background: #49333f; border-color: #8e6576; }
 [data-mur-popup="phonk"] .switch:checked { background: #d73b59; border-color: #ff8094; }
+
+.mur-admin-link {display:block; margin:12px 0 2px; text-align:center; color:inherit; font-size:12px}

@@ -1,0 +1,19 @@
+html[data-mur-page="schedule"]:not([data-mur-theme="site"])[data-mur-backdrop="glow"] .schedule-page,
+html[data-mur-page="schedule"]:not([data-mur-theme="site"])[data-mur-backdrop="grid"] .schedule-page {
+  --wash: color-mix(in srgb, var(--mur-community-color) 19%, transparent);
+  background-image: radial-gradient(ellipse at 5% 12%,var(--wash),transparent 42%),radial-gradient(ellipse at 95% 70%,var(--wash),transparent 48%);
+  background-attachment: fixed;
+}
+html[data-mur-page="schedule"]:not([data-mur-theme="site"])[data-mur-backdrop="grid"] .schedule-page {
+  background-image: linear-gradient(var(--wash) 1px,transparent 1px),linear-gradient(90deg,var(--wash) 1px,transparent 1px);
+  background-size: 44px 44px;
+}
+.mur-planner { background:var(--mur-surface,Canvas); color:var(--mur-ink,CanvasText); border:1px solid var(--mur-line,#8886); border-radius:16px; margin:12px 0; overflow:hidden; min-width:0 }
+.mur-planner summary {cursor:pointer; padding:14px 20px; font-weight:650; border-inline-start:4px solid var(--mur-community-color)}
+.mur-notebook {display:grid;grid-template-columns:minmax(145px,1fr) 2fr;gap:18px;padding:4px 20px 18px}
+.mur-notebook label {display:grid;gap:7px;align-content:start;font-size:14px;font-weight:600}
+.mur-notebook :is(input,textarea) {box-sizing:border-box;width:100%;min-width:0;padding:9px;border:1px solid var(--mur-line,#8888);border-radius:8px;background:var(--mur-paper,Canvas);color:inherit;font:inherit}
+.mur-notebook textarea {resize:vertical}
+.mur-actions {display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:13px}
+.mur-actions button {border:0;border-radius:8px;padding:8px 14px;background:var(--mur-accent,#714a62);color:var(--mur-on-accent,white);cursor:pointer}
+@media(max-width:600px){.mur-notebook{grid-template-columns:1fr}}
