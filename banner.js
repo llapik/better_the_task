@@ -8,13 +8,14 @@ const MurBanner = (() => {
     return ["cat", "tokyo", "theme"].includes(value) || uploaded(value);
   }
 
-  function paint(element, value) {
-    element.toggleAttribute("data-mur-photo", valid(value) && value !== "theme");
-    if (value === "tokyo") element.style.setProperty("--mur-banner-image", "var(--mur-phonk-art)");
+  function paint(element, value, wallpaper = false) {
+    const property = wallpaper ? "--mur-wallpaper-image" : "--mur-banner-image";
+    element.toggleAttribute(wallpaper ? "data-mur-wallpaper" : "data-mur-photo", valid(value) && value !== "theme");
+    if (value === "tokyo") element.style.setProperty(property, "var(--mur-phonk-art)");
     else if (value === "cat" || uploaded(value)) {
       const image = value === "cat" ? MUR_CAT_IMAGE : value;
-      element.style.setProperty("--mur-banner-image", 'url("' + image + '")');
-    } else element.style.removeProperty("--mur-banner-image");
+      element.style.setProperty(property, 'url("' + image + '")');
+    } else element.style.removeProperty(property);
   }
 
   async function read(file) {

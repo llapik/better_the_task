@@ -19,3 +19,4 @@ button {cursor:pointer}button:disabled {opacity:.55}
 #preview[data-pattern=dots] {background-image:radial-gradient(circle,var(--wash) 1.4px,transparent 1.7px);background-size:18px 18px}
 #preview[data-pattern=stripes] {background-image:repeating-linear-gradient(135deg,transparent 0 16px,var(--wash) 16px 18px)}
 #preview article[data-mur-photo] {box-sizing:border-box;width:90%;color:white;background:linear-gradient(90deg,#19131be6,transparent),var(--mur-banner-image) center / cover no-repeat,#332933}
+#preview[data-mur-wallpaper] {background:linear-gradient(#17132035,#17132035),var(--mur-wallpaper-image) center / cover no-repeat,var(--base)}

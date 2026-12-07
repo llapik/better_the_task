@@ -9,6 +9,10 @@ function render() {
   byId("color").value = settings.color;
   byId("pattern").value = settings.pattern;
   const preview = byId("preview");
+  const wallpaper = settings.wallpaper ?? "theme";
+  byId("wallpaper").querySelector('[value="upload"]').hidden = !MurBanner.uploaded(wallpaper);
+  byId("wallpaper").value = MurBanner.uploaded(wallpaper) ? "upload" : wallpaper;
+  MurBanner.paint(preview, wallpaper, true);
   const banner = settings.banner ?? (teacher ? "theme" : "cat");
   byId("banner").querySelector('[value="upload"]').hidden = !MurBanner.uploaded(banner);
   byId("banner").value = MurBanner.uploaded(banner) ? "upload" : banner;
@@ -21,7 +25,7 @@ function render() {
   byId("sample").textContent = teacher ? "Стихнин А. Д." : "ИС-III-2";
 }
 function lock(busy) {
-  for (const id of ["profile", "color", "pattern", "banner", "banner-file", "reload"]) byId(id).disabled = busy;
+  for (const id of ["profile", "color", "pattern", "banner", "banner-file", "wallpaper", "wallpaper-file", "reload"]) byId(id).disabled = busy;
   byId("submit").disabled = busy || !sha;
 }
 async function load() {
@@ -42,18 +46,20 @@ async function load() {
   } finally { lock(false); }
 }
 byId("profile").onchange = render;
-byId("banner-file").onchange = async event => {
-  const file = event.target.files[0];
-  if (!file) return;
-  lock(true);
-  try {
-    draft[byId("profile").value].banner = await MurBanner.read(file);
-    render();
-    byId("status").textContent = "Фото готово к публикации.";
-  } catch (error) { byId("status").textContent = error.message; }
-  finally { event.target.value = ""; lock(false); }
-};
-for (const field of ["color", "pattern", "banner"]) {
+for (const field of ["banner", "wallpaper"]) {
+  byId(field + "-file").onchange = async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    lock(true);
+    try {
+      draft[byId("profile").value][field] = await MurBanner.read(file);
+      render();
+      byId("status").textContent = "Фото готово к публикации.";
+    } catch (error) { byId("status").textContent = error.message; }
+    finally { event.target.value = ""; lock(false); }
+  };
+}
+for (const field of ["color", "pattern", "banner", "wallpaper"]) {
   byId(field).oninput = () => { draft[byId("profile").value][field] = byId(field).value; render(); };
 }
 byId("reload").onclick = load;

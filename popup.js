@@ -5,12 +5,16 @@ const preferences = document.querySelector("#preferences");
 const saveStatus = document.querySelector("#save-status");
 const reset = document.querySelector("#reset");
 let revision = 0;
-let photo;
+const photos = {};
+const imageFields = ["banner", "wallpaper"];
 
 function render(settings) {
-  photo = MurBanner.uploaded(settings.banner) ? settings.banner : null;
-  form.elements.banner.querySelector('[value="upload"]').hidden = !photo;
-  form.elements.banner.value = photo ? "upload" : settings.banner;
+  for (const field of imageFields) {
+    photos[field] = MurBanner.uploaded(settings[field]) ? settings[field] : null;
+    const select = form.elements[field];
+    select.querySelector('[value="upload"]').hidden = !photos[field];
+    select.value = photos[field] ? "upload" : settings[field];
+  }
   form.elements.enabled.checked = settings.enabled;
   form.elements.theme.value = settings.theme;
   form.elements.cats.value = settings.cats;
@@ -72,7 +76,7 @@ async function start() {
   }
   document.querySelector("#paw-setting").hidden = !context.schedule;
   document.querySelector("#backdrop-setting").hidden = !context.schedule;
-  document.querySelector("#banner-setting").hidden = !context.schedule;
+  for (const field of imageFields) document.getElementById(field + "-setting").hidden = !context.schedule;
   document.querySelector("#card-setting").hidden = !context.schedule;
   document.querySelector("#compact-setting").hidden = !context.schedule;
   document.querySelector("#other-theme-note").hidden =
@@ -80,24 +84,27 @@ async function start() {
   document.querySelector("#notice").hidden = true;
   form.hidden = false;
 
-  const file = document.querySelector("#banner-file");
-  file.addEventListener("change", async event => {
-    event.stopPropagation();
-    if (!file.files.length) return;
-    form.elements.banner.disabled = file.disabled = reset.disabled = true;
-    try {
-      photo = await MurBanner.read(file.files[0]);
-      form.elements.banner.querySelector('[value="upload"]').hidden = false;
-      form.elements.banner.value = "upload";
-      form.elements.banner.dispatchEvent(new Event("change", { bubbles: true }));
-    } catch (error) { saveStatus.textContent = error.message; reset.disabled = false; }
-    finally { form.elements.banner.disabled = file.disabled = false; file.value = ""; }
-  });
+  for (const field of imageFields) {
+    const file = document.getElementById(field + "-file");
+    file.addEventListener("change", async event => {
+      event.stopPropagation();
+      if (!file.files.length) return;
+      form.elements[field].disabled = file.disabled = reset.disabled = true;
+      try {
+        photos[field] = await MurBanner.read(file.files[0]);
+        form.elements[field].querySelector('[value="upload"]').hidden = false;
+        form.elements[field].value = "upload";
+        form.elements[field].dispatchEvent(new Event("change", { bubbles: true }));
+      } catch (error) { saveStatus.textContent = error.message; reset.disabled = false; }
+      finally { form.elements[field].disabled = file.disabled = false; file.value = ""; }
+    });
+  }
   form.addEventListener("change", () => {
     const settings = {
       enabled: form.elements.enabled.checked,
       theme: form.elements.theme.value,
-      banner: form.elements.banner.value === "upload" ? photo : form.elements.banner.value,
+      banner: form.elements.banner.value === "upload" ? photos.banner : form.elements.banner.value,
+      wallpaper: form.elements.wallpaper.value === "upload" ? photos.wallpaper : form.elements.wallpaper.value,
       backdrop: form.elements.backdrop.value,
       cards: form.elements.cards.value,
       cats: form.elements.cats.value,

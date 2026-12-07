@@ -1,6 +1,12 @@
 const MurPlanner = (() => {
   const root = document.documentElement;
   const context = MurPreferences.contextFor(new URL(location.href));
+  let sharedWallpaper = "theme";
+  let personalWallpaper = "shared";
+  function setWallpaper(value) {
+    personalWallpaper = value;
+    MurBanner.paint(root, value === "shared" ? sharedWallpaper : value, true);
+  }
   let sharedBanner;
   let personalBanner = "shared";
   function setBanner(value) {
@@ -18,6 +24,8 @@ const MurPlanner = (() => {
     function decorate(design) {
       const settings = (MurDesign.valid(design) ? design : MurDesign.defaults)[profile];
       root.style.setProperty("--mur-community-color", settings.color);
+      sharedWallpaper = settings.wallpaper ?? "theme";
+      setWallpaper(personalWallpaper);
       sharedBanner = settings.banner ?? (context.phonk ? "theme" : "cat");
       setBanner(personalBanner);
       sharedPattern = settings.pattern;
@@ -110,5 +118,5 @@ const MurPlanner = (() => {
     load();
     return dock;
   }
-  return { mount, setBackdrop, setBanner };
+  return { mount, setBackdrop, setBanner, setWallpaper };
 })();

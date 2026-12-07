@@ -60,6 +60,7 @@
     }
     if (context.schedule) {
       MurPlanner.setBackdrop(preferences.backdrop);
+      MurPlanner.setWallpaper(preferences.wallpaper);
       MurPlanner.setBanner(preferences.banner);
     }
     if (preferences.enabled && context.schedule) root.dataset.murCards = preferences.cards;

@@ -54,3 +54,11 @@ html[data-mur-cards="lined"] .schedule-page main .public-lesson:not(.public-less
   html[data-mur-photo][data-mur-page="schedule"] body.schedule-page main .schedule-heading::after {content:none}
   html[data-mur-photo][data-mur-page="schedule"] body.schedule-page main .schedule-heading :is(h1,.eyebrow,p) {color:#fff;text-shadow:0 1px 5px #17121c}
 }
+@media screen {
+  html[data-mur-theme][data-mur-wallpaper][data-mur-page="schedule"] body.schedule-page {
+    background:linear-gradient(#17132035,#17132035), var(--mur-wallpaper-image) center / cover fixed no-repeat, var(--mur-paper,#242026);
+  }
+  html[data-mur-theme="phonk"][data-mur-photo][data-mur-page="schedule"] body.schedule-page main .schedule-heading {
+    min-height:clamp(232px,26vw,368px);
+  }
+}
