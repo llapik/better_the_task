@@ -1,0 +1,34 @@
+name: Release extension
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Build extension ZIP
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: python3 scripts/package_extension.py --tag "$TAG_NAME"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG_NAME" "dist/mur-schedule-${TAG_NAME#v}.zip" \
+            --verify-tag --generate-notes --title "Муррасписание $TAG_NAME"

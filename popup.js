@@ -1,0 +1,92 @@
+document.querySelector("#cover-cat").src = MUR_CAT_IMAGE;
+
+const form = document.querySelector("#settings");
+const preferences = document.querySelector("#preferences");
+const saveStatus = document.querySelector("#save-status");
+const reset = document.querySelector("#reset");
+let revision = 0;
+
+function render(settings) {
+  form.elements.enabled.checked = settings.enabled;
+  form.elements.theme.value = settings.theme;
+  form.elements.cats.value = settings.cats;
+  form.elements.compact.checked = settings.compact;
+  form.elements.rails.checked = settings.rails;
+  preferences.disabled = !settings.enabled;
+}
+
+function persist(write) {
+  const current = ++revision;
+  reset.disabled = true;
+  saveStatus.textContent = "Сохраняем…";
+  write().then(() => {
+    if (current !== revision) return;
+    reset.disabled = false;
+    saveStatus.textContent = "Сохранено";
+  }, () => {
+    if (current !== revision) return;
+    reset.disabled = false;
+    saveStatus.textContent = "Не удалось сохранить";
+  });
+}
+
+async function start() {
+  let context;
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    if (tab?.id !== undefined) {
+      context = await chrome.tabs.sendMessage(tab.id, { type: "mur:context" });
+    }
+  } catch {
+    // The active tab does not have a receiver until a supported page loads.
+  }
+
+  if (!context) {
+    document.querySelector("#notice-text").textContent =
+      "Открой страницу на odinochnek.ru. Если она уже открыта, обнови её.";
+    document.querySelector("#open-schedule").hidden = false;
+    return;
+  }
+
+  try {
+    render(await MurPreferences.read(context));
+  } catch {
+    document.querySelector("#notice-text").textContent = "Не удалось загрузить настройки.";
+    return;
+  }
+
+  document.querySelector("#page-label").textContent = context.label;
+  document.querySelector("#palette-setting").hidden = context.phonk;
+  document.querySelector("#cat-setting").hidden = context.phonk;
+  document.querySelector("#rails-setting").hidden = !context.phonk;
+  if (context.phonk) {
+    document.documentElement.dataset.murPopup = "phonk";
+    document.querySelector("#cover-subtitle").textContent = "Фонк · расписание преподавателя";
+    document.querySelector("#page-note").textContent = "Фонк-оформление";
+  }
+  document.querySelector("#paw-setting").hidden = !context.schedule;
+  document.querySelector("#compact-setting").hidden = !context.schedule;
+  document.querySelector("#other-theme-note").hidden =
+    context.schedule || context.label === "Выбор группы";
+  document.querySelector("#notice").hidden = true;
+  form.hidden = false;
+
+  form.addEventListener("change", () => {
+    const settings = {
+      enabled: form.elements.enabled.checked,
+      theme: form.elements.theme.value,
+      cats: form.elements.cats.value,
+      compact: form.elements.compact.checked,
+      rails: form.elements.rails.checked
+    };
+    preferences.disabled = !settings.enabled;
+    persist(() => chrome.storage.local.set({ [context.key]: MurPreferences.normalize(settings, context) }));
+  });
+
+  reset.addEventListener("click", () => {
+    render(MurPreferences.normalize(undefined, context));
+    persist(() => chrome.storage.local.remove(context.key));
+  });
+}
+
+start();

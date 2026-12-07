@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Муррасписание</title>
+  <link rel="stylesheet" href="assets/phonk-art.css">
+  <link rel="stylesheet" href="popup.css">
+  <script src="assets/sleeping-cat.js" defer></script>
+  <script src="preferences.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header class="cover">
+    <div class="cover-title">
+      <h1>Муррасписание</h1>
+      <p id="cover-subtitle">Оформление для МГРК</p>
+    </div>
+    <img id="cover-cat" width="739" height="986" alt="">
+  </header>
+
+  <main>
+    <div class="notice" id="notice" role="status">
+      <p id="notice-text">Проверяем открытую вкладку…</p>
+      <a id="open-schedule" href="https://odinochnek.ru/mgrk/student/raspisanie?group=%D0%98%D0%A1-III-2" target="_blank" rel="noopener" hidden>Открыть расписание</a>
+    </div>
+    <form id="settings" hidden>
+      <label class="setting-row page-setting">
+        <span>
+          <strong id="page-label">Эта страница</strong>
+          <small id="page-note">Оформление на этой странице</small>
+        </span>
+        <input class="switch" type="checkbox" name="enabled">
+      </label>
+
+      <fieldset class="preferences" id="preferences">
+        <legend class="visually-hidden">Настройки оформления</legend>
+        <fieldset id="palette-setting">
+          <legend>Палитра</legend>
+          <div class="palettes">
+            <label>
+              <input type="radio" name="theme" value="peach">
+              <span class="palette-card"><i class="swatch peach"></i>Персик</span>
+            </label>
+            <label>
+              <input type="radio" name="theme" value="mint">
+              <span class="palette-card"><i class="swatch mint"></i>Мята</span>
+            </label>
+            <label>
+              <input type="radio" name="theme" value="lilac">
+              <span class="palette-card"><i class="swatch lilac"></i>Сирень</span>
+            </label>
+            <label>
+              <input type="radio" name="theme" value="site">
+              <span class="palette-card"><i class="swatch site"></i>Сайт</span>
+            </label>
+          </div>
+          <small id="other-theme-note" hidden>На этой странице палитра меняет фон за котиком.</small>
+        </fieldset>
+
+        <fieldset id="cat-setting">
+          <legend>Котики</legend>
+          <div class="cat-modes">
+            <label>
+              <input type="radio" name="cats" value="off">
+              <span>Без котика</span>
+            </label>
+            <label>
+              <input type="radio" name="cats" value="sticker">
+              <span>Котик</span>
+            </label>
+            <label id="paw-setting">
+              <input type="radio" name="cats" value="paws">
+              <span>Котик и лапки</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <label class="setting-row compact-setting" id="compact-setting">
+          <span>
+            <strong>Компактные пары</strong>
+            <small>Меньше отступы в расписании</small>
+          </span>
+          <input class="switch" type="checkbox" name="compact">
+        </label>
+        <label class="setting-row compact-setting" id="rails-setting" hidden>
+          <span>
+            <strong>Панели по бокам</strong>
+            <small>Показываются в широком окне</small>
+          </span>
+          <input class="switch" type="checkbox" name="rails">
+        </label>
+      </fieldset>
+
+      <footer>
+        <span id="save-status" role="status">Сохраняется автоматически</span>
+        <button type="button" id="reset">Сбросить</button>
+      </footer>
+    </form>
+  </main>
+</body>
+</html>

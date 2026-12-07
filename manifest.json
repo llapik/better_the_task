@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Муррасписание",
+  "version": "1.2.0",
+  "description": "Котики для ИС-III-2, фонк-тема для Стихнина и настройки расписания МГРК.",
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "assets/icon-16.png",
+    "32": "assets/icon-32.png",
+    "48": "assets/icon-48.png",
+    "128": "assets/icon-128.png"
+  },
+  "action": {
+    "default_title": "Муррасписание",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/icon-16.png",
+      "32": "assets/icon-32.png",
+      "48": "assets/icon-48.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://odinochnek.ru/*"
+      ],
+      "js": [
+        "assets/sleeping-cat.js",
+        "preferences.js",
+        "teacher.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css",
+        "assets/phonk-art.css",
+        "teacher.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

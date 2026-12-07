@@ -1,0 +1,333 @@
+@media screen {
+  html[data-mur-theme="phonk"][data-mur-page="schedule"] {
+    color-scheme: dark;
+    --mur-paper: #100e13;
+    --mur-surface: #19151d;
+    --mur-tint: #38202c;
+    --mur-ink: #f6e9e4;
+    --mur-muted: #c2abb6;
+    --mur-accent: #ff6f84;
+    --mur-line: #49303c;
+    --mur-on-accent: #210d17;
+    --mur-mint: #a1e6d8;
+  }
+
+  html[data-mur-theme="phonk"][data-mur-page="schedule"] body.schedule-page {
+    --winter-focus: var(--mur-accent);
+    background:
+      radial-gradient(ellipse at 92% 18%, #2b1020 0, transparent 44rem),
+      radial-gradient(ellipse at 8% 50%, #201322 0, transparent 35rem),
+      var(--mur-paper);
+  }
+
+  html[data-mur-theme="phonk"] .schedule-page :is(main, .site-header, .public-footer) {
+    max-width: 1544px;
+  }
+
+  html[data-mur-theme="phonk"] .schedule-page .schedule-back {
+    justify-self: start;
+    margin: 0 0 12px;
+  }
+
+  html[data-mur-theme="phonk"] body.schedule-page .schedule-heading {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: clamp(232px, 26vw, 368px);
+    margin: 0 0 18px;
+    padding: clamp(20px, 4vw, 60px);
+    overflow: hidden;
+    border: 1px solid #523040;
+    border-radius: 18px;
+    background: #130f15;
+  }
+
+  html[data-mur-theme="phonk"] .schedule-heading::before,
+  html[data-mur-theme="phonk"] .schedule-heading::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  html[data-mur-theme="phonk"] .schedule-heading::before {
+    background: var(--mur-phonk-art) right 25% / 65% auto no-repeat;
+    filter: saturate(1.12) contrast(1.1);
+  }
+
+  html[data-mur-theme="phonk"] .schedule-heading::after {
+    background:
+      linear-gradient(90deg, #130f15 11%, #130f15f2 29%, #130f1575 49%, transparent 74%),
+      linear-gradient(0deg, #160d198a, #65132826 60%, #6c0e292b),
+      repeating-linear-gradient(to bottom, transparent 0 3px, #1f0d1735 3px 4px);
+  }
+
+  html[data-mur-theme="phonk"] .schedule-heading .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 11px;
+    color: var(--mur-accent);
+    font: 700 clamp(10px, 1.15vw, 13px)/1.3 ui-monospace, monospace;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  html[data-mur-theme="phonk"] .schedule-heading .eyebrow::before {
+    content: "";
+    flex: 0 0 15px;
+    height: 8px;
+    border-left: 4px solid;
+    border-right: 4px solid;
+    transform: skewX(-19deg);
+  }
+
+  html[data-mur-theme="phonk"] .schedule-heading h1 {
+    max-width: 66%;
+    margin: 0;
+    color: var(--mur-ink);
+    font-family: "Roboto Condensed", Roboto, system-ui, sans-serif;
+    line-height: .94;
+  }
+
+  .mur-teacher-surname {
+    display: block;
+    font-size: clamp(38px, 7.5vw, 110px);
+    font-weight: 900;
+    letter-spacing: -.065em;
+    text-transform: uppercase;
+  }
+
+  .mur-teacher-name {
+    display: block;
+    margin-top: 11px;
+    color: #e1c3cc;
+    font: 500 clamp(15px, 2.05vw, 30px)/1.2 Roboto, system-ui, sans-serif;
+    letter-spacing: .015em;
+  }
+
+  html[data-mur-theme="phonk"] .schedule-page :is(.week-navigation, .public-day, .schedule-empty-week) {
+    border-radius: 12px;
+  }
+
+  html[data-mur-theme="phonk"] .schedule-page :is(.week-navigation, .public-day-header) {
+    padding-block: 13px;
+  }
+
+  html[data-mur-theme="phonk"] .schedule-page .public-day-header {
+    box-shadow: inset 3px 0 0 var(--mur-accent);
+  }
+
+  html[data-mur-theme="phonk"] .schedule-page .public-day.today .public-day-header {
+    box-shadow: inset 3px 0 0 var(--mur-mint);
+  }
+
+  html[data-mur-theme="phonk"] .schedule-page .public-day h2 {
+    letter-spacing: -.025em;
+  }
+
+  html[data-mur-theme="phonk"] .schedule-page .schedule-day-navigation {
+    margin-block: 4px 13px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--mur-paper) 89%, transparent);
+  }
+
+  html[data-mur-theme="phonk"] .schedule-page .schedule-day-link {
+    min-height: 52px;
+  }
+
+  html[data-mur-theme="phonk"] .schedule-page .public-lesson h3 {
+    font-weight: 650;
+  }
+
+  html[data-mur-theme="phonk"] .schedule-page .public-lesson-time,
+  html[data-mur-theme="phonk"] .schedule-page .week-range {
+    font-variant-numeric: tabular-nums;
+  }
+
+  html[data-mur-theme="phonk"] .schedule-page .teacher-lesson-filter {
+    margin: 12px 0 0;
+  }
+
+  .mur-teacher-panel {
+    display: none;
+    min-width: 0;
+    padding: 15px 13px;
+    border: 1px solid var(--mur-line);
+    border-radius: 12px;
+    background: var(--mur-surface);
+    color: var(--mur-ink);
+  }
+
+  .mur-panel-title {
+    margin: 0 0 12px;
+    color: var(--mur-accent);
+    font: 700 11px/1.3 ui-monospace, monospace;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  .mur-week-total {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--mur-line);
+    color: var(--mur-muted);
+    font-size: 12px;
+  }
+
+  .mur-week-total strong {
+    color: var(--mur-ink);
+    font: 850 41px/.95 Roboto, system-ui, sans-serif;
+    letter-spacing: -.07em;
+  }
+
+  .mur-week-chart, .mur-agenda-list {
+    margin: 9px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mur-day-bar {
+    display: grid;
+    grid-template-columns: 2ch minmax(0, 1fr) 2ch;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 28px;
+    padding: 4px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: var(--mur-muted);
+    font: 12px/1.3 ui-monospace, monospace;
+    text-align: left;
+  }
+
+  button.mur-day-bar { cursor: pointer; }
+  .mur-day-bar:hover, .mur-day-bar[aria-pressed="true"] {
+    background: var(--mur-tint);
+    color: var(--mur-ink);
+  }
+
+  .mur-day-bar strong { text-align: right; }
+  .mur-bar-track {
+    height: 4px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--mur-line);
+  }
+  .mur-bar-fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--mur-accent);
+  }
+  .mur-day-bar[aria-pressed="true"] .mur-bar-fill { background: var(--mur-mint); }
+
+  .mur-day-rail .mur-panel-title { color: var(--mur-mint); }
+  .mur-agenda-date {
+    margin: 0 0 11px;
+    font-size: 15px;
+    font-weight: 750;
+  }
+  .mur-agenda-empty { margin: 0; color: var(--mur-muted); font-size: 12px; }
+
+  .mur-agenda-list li {
+    display: grid;
+    grid-template-columns: 5ch minmax(0, 1fr);
+    align-items: start;
+    gap: 8px;
+    padding: 9px 0;
+    border-top: 1px solid var(--mur-line);
+    color: var(--mur-muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .mur-agenda-list strong {
+    color: var(--mur-mint);
+    font: 700 12px/1.5 ui-monospace, monospace;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 1240px) {
+    html[data-mur-theme="phonk"][data-mur-rails] .schedule-page main:has(.mur-teacher-panel) {
+      display: grid;
+      grid-template-columns: clamp(142px, 12vw, 184px) minmax(0, 1fr) clamp(176px, 15vw, 224px);
+      column-gap: clamp(12px, 1.5vw, 24px);
+      align-content: start;
+    }
+
+    html[data-mur-theme="phonk"][data-mur-rails] .schedule-page main > * {
+      grid-column: 2;
+      min-width: 0;
+    }
+
+    html[data-mur-theme="phonk"][data-mur-rails] .schedule-page main > :is(.schedule-back, .schedule-heading) {
+      grid-column: 1 / -1;
+    }
+
+    html[data-mur-theme="phonk"][data-mur-rails] .schedule-page main > .mur-teacher-panel {
+      position: sticky;
+      top: 14px;
+      display: block;
+      grid-row: 3 / span 4;
+      align-self: start;
+    }
+
+    html[data-mur-theme="phonk"][data-mur-rails] .schedule-page main > .mur-week-rail { grid-column: 1; }
+    html[data-mur-theme="phonk"][data-mur-rails] .schedule-page main > .mur-day-rail { grid-column: 3; }
+
+    html[data-mur-theme="phonk"][data-mur-rails] .schedule-page .public-days {
+      gap: 13px;
+    }
+
+    html[data-mur-theme="phonk"][data-mur-rails] .schedule-page .public-days.single-day {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 760px) {
+    html[data-mur-theme="phonk"] body.schedule-page .schedule-heading {
+      min-height: 212px;
+      padding: 22px 15px;
+    }
+
+    html[data-mur-theme="phonk"] .schedule-heading::before {
+      background-position: right bottom;
+      background-size: auto 121%;
+    }
+
+    html[data-mur-theme="phonk"] .schedule-heading::after {
+      background: linear-gradient(90deg, #130f15 10%, #130f15e6 38%, transparent 92%);
+    }
+
+    html[data-mur-theme="phonk"] .schedule-heading h1 {
+      max-width: 79%;
+    }
+
+    html[data-mur-theme="phonk"] .schedule-heading .eyebrow {
+      letter-spacing: .075em;
+    }
+  }
+
+  @media (max-width: 460px) {
+    html[data-mur-theme="phonk"] body.schedule-page .schedule-heading {
+      min-height: 172px;
+    }
+
+    html[data-mur-theme="phonk"] .schedule-heading::before {
+      background-position: calc(100% + 42px) 17%;
+      background-size: auto 138%;
+    }
+  }
+}
+
+@media print {
+  .mur-teacher-panel { display: none !important; }
+}
