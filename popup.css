@@ -293,4 +293,49 @@ html[data-mur-popup="phonk"] {
 :is(#card-setting,#backdrop-setting) select {max-width:48%;padding:6px;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;font:inherit}
 :is(#card-setting,#backdrop-setting) option {color:CanvasText;background:Canvas}
 :is(#banner-setting,#wallpaper-setting) select,.banner-upload input {max-width:100%;font:inherit}
-.banner-upload {display:grid;gap:4px;margin-top:8px;font-size:12px}
+.image-setting {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
+.image-setting select {font:inherit;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px}
+.banner-upload {
+  position:relative;
+  overflow:hidden;
+  border:1px solid var(--line);
+  padding:7px 10px;
+  border-radius:8px;
+  color:var(--accent);
+  font-weight:650;
+  font-size:12px;
+}
+.banner-upload input {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.banner-upload:focus-within {outline:2px solid var(--focus)}
+
+html[data-mur-edition] {
+  color-scheme:dark;
+  --ink:#fff4fc;
+  --muted:#d5bdde;
+  --accent:#f495fd;
+  --paper:#160e20;
+  --line:#4b325b;
+  --focus:#e993ff;
+}
+html[data-mur-edition="bar"] {
+  --accent:#ff81af;
+  --paper:#1b1019;
+  --line:#603247;
+}
+html[data-mur-edition] .cover {
+  background:linear-gradient(90deg,#0c0612 0%,#0c0612cb 32%,transparent 73%),
+    var(--mur-poster) center / cover no-repeat;
+  padding:18px 0 18px 14px;
+}
+html[data-mur-edition] .cover img {display:none}
+html[data-mur-edition] .cover h1 {font:800 18px/1.25 system-ui,sans-serif;text-shadow:0 1px 4px black}
+html[data-mur-edition] .cover p {color:var(--accent);font-weight:700}
+html[data-mur-edition] .page-setting {background:color-mix(in srgb,var(--accent) 9%,var(--paper))}
+html[data-mur-edition] .switch {background:var(--line);border-color:var(--line)}
+html[data-mur-edition] .switch:checked {background:var(--accent);border-color:var(--accent)}
+html[data-mur-edition] .switch:checked::before {background:var(--paper)}
+html[data-mur-edition] #edition-setting {border-bottom:1px solid var(--line);padding-bottom:10px}
+html[data-mur-edition] #edition-title {color:var(--accent)}
+html[data-mur-edition] .preferences select {
+  border-color:var(--line);
+}

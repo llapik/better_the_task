@@ -23,3 +23,18 @@ button {cursor:pointer}button:disabled {opacity:.55}
 #target-form {display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin:0 0 20px;padding:0 0 18px;border:0;border-bottom:1px solid #e0d2c6;border-radius:0}
 #target-form label {flex:1 1 270px;min-width:0}
 #target-error {color:#903034}
+html:is([data-mur-edition="bar"],[data-mur-edition="crew"]) #preview article:not([data-mur-photo]) {
+  width:94%;
+  margin:15px auto;
+  aspect-ratio:3;
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  background:linear-gradient(90deg,#10081bed,transparent 68%),var(--mur-poster) center / contain no-repeat #10081b;
+}
+html[data-mur-edition="crew"] #preview article:not([data-mur-photo]) {
+  aspect-ratio:4;
+  background:linear-gradient(90deg,#10081b 20%,transparent 44%),var(--mur-poster) right / 75% auto no-repeat #10081b;
+}
+#preview #sample {font-size:clamp(14px,2.8vw,23px)}

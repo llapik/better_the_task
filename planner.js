@@ -9,9 +9,12 @@ const MurPlanner = (() => {
   }
   let sharedBanner;
   let personalBanner = "shared";
-  function setBanner(value) {
+  let illustrated = false;
+  function setBanner(value, usePoster) {
+    illustrated = usePoster;
     personalBanner = value;
-    MurBanner.paint(root, value === "shared" ? sharedBanner : value);
+    const fallback = illustrated || context.phonk ? "theme" : "cat";
+    MurBanner.paint(root, value === "shared" ? sharedBanner ?? fallback : value);
   }
   let sharedPattern;
   let personalPattern = "shared";
@@ -27,8 +30,8 @@ const MurPlanner = (() => {
       root.style.setProperty("--mur-community-color", settings.color);
       sharedWallpaper = settings.wallpaper ?? "theme";
       setWallpaper(personalWallpaper);
-      sharedBanner = settings.banner ?? (context.phonk ? "theme" : "cat");
-      setBanner(personalBanner);
+      sharedBanner = settings.banner;
+      setBanner(personalBanner, illustrated);
       sharedPattern = settings.pattern;
       setBackdrop(personalPattern);
     }

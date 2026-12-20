@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Муррасписание",
-  "version": "1.7.0",
-  "description": "Котики для ИС-III-2, фонк-тема для Стихнина и настройки расписания МГРК.",
+  "version": "1.8.1",
+  "description": "Иллюстрированные темы для ИС-III-2 и Стихнина, оформление расписания МГРК и личный ежедневник.",
   "permissions": [
     "storage"
   ],
@@ -39,7 +39,11 @@
         "content.css",
         "assets/phonk-art.css",
         "teacher.css",
-        "planner.css"
+        "planner.css",
+        "assets/posters.css",
+        "assets/display.css",
+        "assets/side-art.css",
+        "editions.css"
       ],
       "run_at": "document_idle"
     }

@@ -30,11 +30,13 @@ const MurPreferences = (() => {
       label = "Расписание";
     }
 
+    const crew = group === "ИС-III-2" && !teacher && !teacherId;
     return {
       key: "mur:" + path + (profile ? "?" + profile : ""),
       schedule,
       phonk,
-      enabledByDefault: phonk || (group === "ИС-III-2" && !teacher && !teacherId),
+      edition: phonk ? "bar" : crew ? "crew" : "",
+      enabledByDefault: phonk || crew,
       label
     };
   }
@@ -49,14 +51,19 @@ const MurPreferences = (() => {
   }
 
   function normalize(saved, context) {
+    const illustrated = Boolean(context.edition) && saved?.illustrated !== false;
+    // Earlier releases stored "shared" even when the banner had never been edited.
+    const usePoster = illustrated && saved?.illustrated === undefined;
     const baseCats = context.schedule ? "paws" : "sticker";
     return {
       enabled: typeof saved?.enabled === "boolean" ? saved.enabled : context.enabledByDefault,
+      illustrated,
+      sides: Boolean(context.edition) && saved?.sides !== false,
       theme: context.phonk ? "phonk" : themes.includes(saved?.theme) ? saved.theme : "peach",
       cats: context.phonk ? "off" : catModes.includes(saved?.cats) ? saved.cats : baseCats,
       backdrop: ["glow", "grid", "dots", "stripes", "plain"].includes(saved?.backdrop) ? saved.backdrop : "shared",
       wallpaper: MurBanner.valid(saved?.wallpaper) ? saved.wallpaper : "shared",
-      banner: MurBanner.valid(saved?.banner) ? saved.banner : "shared",
+      banner: MurBanner.valid(saved?.banner) ? saved.banner : (usePoster ? "theme" : "shared"),
       cards: ["soft", "lined"].includes(saved?.cards) ? saved.cards : "theme",
       compact: context.schedule && saved?.compact === true,
       rails: context.phonk && saved?.rails !== false

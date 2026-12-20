@@ -7,6 +7,24 @@ const reset = document.querySelector("#reset");
 let revision = 0;
 const photos = {};
 const imageFields = ["banner", "wallpaper"];
+let context;
+
+function showEdition() {
+  const active = context.edition && form.elements.illustrated.checked;
+  const root = document.documentElement;
+  if (active) root.dataset.murEdition = context.edition;
+  else delete root.dataset.murEdition;
+  document.querySelector("#sides-setting").hidden = !active;
+  document.querySelector("#palette-setting").hidden = context.phonk || !!active;
+  document.querySelector("#cat-setting").hidden = context.phonk || !!active;
+  const edition = context.phonk ? "Ночной бар" : "Феи района";
+  document.querySelector("#edition-title").textContent = edition;
+  document.querySelector("#edition-note").textContent = context.phonk
+    ? "Выключи для возврата к ночному Токио"
+    : "Выключи для возврата палитр и котиков";
+  document.querySelector("#cover-subtitle").textContent = active ? edition :
+    context.phonk ? "Фонк · расписание преподавателя" : "Оформление для МГРК";
+}
 
 function render(settings) {
   for (const field of imageFields) {
@@ -16,6 +34,9 @@ function render(settings) {
     select.value = photos[field] ? "upload" : settings[field];
   }
   form.elements.enabled.checked = settings.enabled;
+  form.elements.illustrated.checked = settings.illustrated;
+  form.elements.sides.checked = settings.sides;
+  showEdition();
   form.elements.theme.value = settings.theme;
   form.elements.cats.value = settings.cats;
   form.elements.compact.checked = settings.compact;
@@ -41,7 +62,6 @@ function persist(write) {
 }
 
 async function start() {
-  let context;
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     if (tab?.id !== undefined) {
@@ -75,13 +95,11 @@ async function start() {
     editor.textContent = "Редактировать это расписание ↗";
   }
   document.querySelector("#page-label").textContent = context.label;
-  document.querySelector("#palette-setting").hidden = context.phonk;
-  document.querySelector("#cat-setting").hidden = context.phonk;
+  document.querySelector("#edition-setting").hidden = !context.edition;
   document.querySelector("#rails-setting").hidden = !context.phonk;
   if (context.phonk) {
     document.documentElement.dataset.murPopup = "phonk";
-    document.querySelector("#cover-subtitle").textContent = "Фонк · расписание преподавателя";
-    document.querySelector("#page-note").textContent = "Фонк-оформление";
+    document.querySelector("#page-note").textContent = "Расписание преподавателя";
   }
   document.querySelector("#paw-setting").hidden = !context.schedule;
   document.querySelector("#backdrop-setting").hidden = !context.schedule;
@@ -109,8 +127,11 @@ async function start() {
     });
   }
   form.addEventListener("change", () => {
+    showEdition();
     const settings = {
       enabled: form.elements.enabled.checked,
+      illustrated: form.elements.illustrated.checked,
+      sides: form.elements.sides.checked,
       theme: form.elements.theme.value,
       banner: form.elements.banner.value === "upload" ? photos.banner : form.elements.banner.value,
       wallpaper: form.elements.wallpaper.value === "upload" ? photos.wallpaper : form.elements.wallpaper.value,

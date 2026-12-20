@@ -36,6 +36,8 @@ byId("target-form").onsubmit = event => {
 function render() {
   const teacher = isTarget() ? target.phonk : byId("profile").value === "teacher";
   const settings = values();
+  const edition = isTarget() ? target.edition : teacher ? "bar" : "";
+  document.documentElement.dataset.murEdition = edition;
   byId("color").value = settings.color;
   byId("pattern").value = settings.pattern;
   const preview = byId("preview");
@@ -43,16 +45,16 @@ function render() {
   byId("wallpaper").querySelector('[value="upload"]').hidden = !MurBanner.uploaded(wallpaper);
   byId("wallpaper").value = MurBanner.uploaded(wallpaper) ? "upload" : wallpaper;
   MurBanner.paint(preview, wallpaper, true);
-  const banner = settings.banner ?? (teacher ? "theme" : "cat");
+  const banner = settings.banner ?? (edition ? "theme" : "cat");
   byId("banner").querySelector('[value="upload"]').hidden = !MurBanner.uploaded(banner);
   byId("banner").value = MurBanner.uploaded(banner) ? "upload" : banner;
-  MurBanner.paint(preview.querySelector("article"), banner === "theme" && teacher ? "tokyo" : banner);
+  MurBanner.paint(preview.querySelector("article"), banner);
   preview.dataset.pattern = settings.pattern;
   preview.style.setProperty("--tint", settings.color);
   preview.style.setProperty("--wash", settings.color + "40");
-  preview.style.setProperty("--base", teacher ? "#211a24" : "#f3e7df");
-  preview.style.setProperty("--ink", teacher ? "#fff2fa" : "#362822");
-  byId("sample").textContent = isTarget() ? target.label : teacher ? "Стихнин А. Д." : "ИС-III-2";
+  preview.style.setProperty("--base", edition ? "#211a24" : "#f3e7df");
+  preview.style.setProperty("--ink", edition ? "#fff2fa" : "#362822");
+  byId("sample").textContent = isTarget() ? target.label : teacher ? "Стихнин А. Д." : "Расписание";
 }
 function lock(busy) {
   for (const id of ["target-url", "open-target", "profile", "color", "pattern", "banner", "banner-file", "wallpaper", "wallpaper-file", "reload"]) byId(id).disabled = busy;

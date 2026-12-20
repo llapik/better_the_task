@@ -8,6 +8,33 @@
   let petTimer;
   let unmountTeacher;
   let planner;
+  let unmountPoster;
+
+  function mountPoster() {
+    const open = document.createElement("button");
+    open.className = "mur-enlarge";
+    open.type = "button";
+    open.textContent = "⤢";
+    open.title = "Открыть постер";
+    open.setAttribute("aria-label", open.title);
+    const dialog = document.createElement("dialog");
+    dialog.className = "mur-poster";
+    dialog.setAttribute("aria-label", context.phonk ? "Демоница в ночном баре" : "ИС-III-2 с крыльями фей");
+    const close = document.createElement("button");
+    close.type = "button";
+    close.textContent = "×";
+    close.setAttribute("aria-label", "Закрыть постер");
+    dialog.append(close);
+    open.addEventListener("click", () => dialog.showModal());
+    dialog.addEventListener("click", () => dialog.close());
+    heading.append(open);
+    document.body.append(dialog);
+    return () => {
+      dialog.close();
+      dialog.remove();
+      open.remove();
+    };
+  }
 
   function makeSticker() {
     const button = document.createElement("button");
@@ -53,6 +80,10 @@
   }
 
   function apply(preferences) {
+    const illustrated = preferences.enabled && preferences.illustrated && !!heading;
+    root.toggleAttribute("data-mur-sides", illustrated && preferences.sides);
+    if (illustrated) root.dataset.murEdition = context.edition;
+    else delete root.dataset.murEdition;
     if (heading && preferences.enabled && !planner) planner = MurPlanner.mount(context);
     if (!preferences.enabled && planner) {
       planner.remove();
@@ -61,7 +92,12 @@
     if (context.schedule) {
       MurPlanner.setBackdrop(preferences.backdrop);
       MurPlanner.setWallpaper(preferences.wallpaper);
-      MurPlanner.setBanner(preferences.banner);
+      MurPlanner.setBanner(preferences.banner, illustrated);
+    }
+    if (illustrated && !unmountPoster) unmountPoster = mountPoster();
+    if (!illustrated && unmountPoster) {
+      unmountPoster();
+      unmountPoster = null;
     }
     if (preferences.enabled && context.schedule) root.dataset.murCards = preferences.cards;
     else delete root.dataset.murCards;
@@ -80,12 +116,13 @@
       delete root.dataset.murPage;
     } else {
       root.dataset.murTheme = context.phonk && !showTeacher ? "site" : preferences.theme;
-      root.dataset.murCats = preferences.cats;
+      if (illustrated && context.edition === "crew") root.dataset.murTheme = "crew";
+      root.dataset.murCats = illustrated ? "off" : preferences.cats;
       root.dataset.murPage = heading ? "schedule" : publicHome ? "home" : "other";
       root.toggleAttribute("data-mur-compact", preferences.compact);
     }
 
-    const showCat = preferences.enabled && preferences.cats !== "off";
+    const showCat = preferences.enabled && !illustrated && preferences.cats !== "off";
     if (showCat && !sticker) sticker = makeSticker();
     if (!showCat && sticker) {
       clearTimeout(petTimer);

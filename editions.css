@@ -1,0 +1,258 @@
+@media screen {
+  html[data-mur-edition="bar"][data-mur-page] {
+    --mur-paper: #100910;
+    --mur-surface: #1d111c;
+    --mur-tint: #40182d;
+    --mur-line: #56243b;
+    --mur-ink: #fff1f4;
+    --mur-muted: #d1adb9;
+    --mur-accent: #ff659c;
+    --mur-mint: #88f0d1;
+    --mur-on-accent: #270716;
+    --mur-glow: #ff126c;
+  }
+
+  html[data-mur-edition="crew"][data-mur-page] {
+    --mur-paper: #0d0919;
+    --mur-surface: #19132b;
+    --mur-tint: #36204f;
+    --mur-line: #4a3766;
+    --mur-ink: #fff5ff;
+    --mur-muted: #c7b8dc;
+    --mur-accent: #e9a4ff;
+    --mur-mint: #83ebff;
+    --mur-on-accent: #230932;
+    --mur-glow: #b541ff;
+  }
+
+  html[data-mur-edition][data-home-theme="light"][data-mur-page] {
+    color-scheme: light;
+    --mur-paper: #f6f0f8;
+    --mur-surface: #fffaff;
+    --mur-tint: color-mix(in srgb, var(--mur-glow) 11%, white);
+    --mur-line: color-mix(in srgb, var(--mur-glow) 23%, #e6dce7);
+    --mur-ink: #20152b;
+    --mur-muted: #6b536b;
+    --mur-accent: color-mix(in srgb, var(--mur-glow) 61%, #150020);
+    --mur-mint: #11695f;
+    --mur-on-accent: white;
+  }
+
+  html[data-mur-edition][data-mur-page] body.schedule-page {
+    --winter-tint: var(--mur-tint);
+    --winter-focus: var(--mur-accent);
+    --newyear-gold: var(--mur-accent);
+    --schedule-room-background: var(--mur-tint);
+    --schedule-room-border: var(--mur-line);
+    --schedule-room-ink: var(--mur-accent);
+    --schedule-group-background: var(--mur-tint);
+    --schedule-group-border: var(--mur-line);
+    --schedule-group-ink: var(--mur-accent);
+    --schedule-group-hover-background: var(--mur-highlight);
+    background-color: var(--mur-paper);
+  }
+
+  html[data-mur-edition][data-mur-page] .schedule-page .newyear-garland { display: none; }
+  html[data-mur-edition][data-mur-page] .schedule-page .site-header { padding-block: 18px 8px; }
+  html[data-mur-edition] .schedule-page .public-day-header {
+    box-shadow: inset 4px 0 var(--mur-accent);
+  }
+  html[data-mur-edition] .schedule-page .today .public-day-header {
+    box-shadow: inset 4px 0 var(--mur-mint);
+  }
+  html[data-mur-edition] .schedule-page .schedule-day-navigation {
+    background: color-mix(in srgb, var(--mur-paper) 92%, transparent);
+    backdrop-filter: blur(12px);
+    margin-block: 6px;
+  }
+  html[data-mur-edition] .schedule-page :is(.week-range,.public-day h2,.mur-week-total strong) {
+    font-family: MurRusso, system-ui, sans-serif;
+    font-weight: 400;
+  }
+  html[data-mur-edition] .mur-diary-trigger {
+    border-color: var(--mur-edge);
+    color: var(--mur-accent);
+  }
+
+  html[data-mur-edition]:not([data-mur-photo]) body.schedule-page main .schedule-heading {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    margin: 0 0 16px;
+    padding: 0 3%;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--mur-glow) 65%, #381636);
+    border-radius: 18px;
+    box-shadow: 0 10px 42px color-mix(in srgb, var(--mur-glow) 12%, transparent);
+    background: #08050d;
+    container-type: inline-size;
+  }
+  html[data-mur-edition="bar"]:not([data-mur-photo]) body.schedule-page main .schedule-heading {
+    aspect-ratio: 3.45;
+  }
+  html[data-mur-edition="crew"]:not([data-mur-photo]) body.schedule-page main .schedule-heading {
+    aspect-ratio: 3.85;
+    background: radial-gradient(ellipse at 0 100%,#471066,transparent 52%), #0b0615;
+  }
+
+  html[data-mur-edition]:not([data-mur-photo]) body.schedule-page main .schedule-heading::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--mur-poster) right center / auto 100% no-repeat;
+    filter: none;
+    mask-image: linear-gradient(90deg, transparent 10%, black 37%);
+  }
+  html[data-mur-edition="crew"]:not([data-mur-photo]) body.schedule-page main .schedule-heading::before {
+    mask-image: linear-gradient(90deg, transparent 22%, black 31%);
+  }
+  html[data-mur-edition] body.schedule-page main .schedule-heading::after { content: none; }
+  html[data-mur-edition]:not([data-mur-photo]) body.schedule-page main .schedule-heading .eyebrow {
+    display: block;
+    margin: 0 0 1cqw;
+    font: 700 max(10px,1.02cqw)/1.25 system-ui, sans-serif;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #ff80ae;
+  }
+  html[data-mur-edition] .schedule-heading .eyebrow::before { content: none; }
+  html[data-mur-edition]:not([data-mur-photo]) body.schedule-page main .schedule-heading h1 {
+    margin: 0;
+    color: #fff4f6;
+    font: 400 6.8cqw/1 MurRusso, system-ui, sans-serif;
+    letter-spacing: -.045em;
+    text-transform: uppercase;
+    text-shadow: .04em .045em 0 #b11552;
+  }
+  html[data-mur-edition="bar"]:not([data-mur-photo]) .mur-teacher-surname {
+    font: inherit;
+    letter-spacing: inherit;
+  }
+  html[data-mur-edition="bar"]:not([data-mur-photo]) .mur-teacher-name {
+    margin-top: .65cqw;
+    font: 500 1.85cqw/1.2 system-ui, sans-serif;
+    text-transform: none;
+    color: #ffd8e4;
+    text-shadow: 0 1px 3px #170310;
+  }
+  html[data-mur-edition="crew"]:not([data-mur-photo]) body.schedule-page main .schedule-heading .eyebrow {
+    color: #80efff;
+  }
+  html[data-mur-edition="crew"]:not([data-mur-photo]) body.schedule-page main .schedule-heading h1 {
+    font-size: 5.55cqw;
+    transform: skew(-9deg) rotate(-4deg);
+    background: linear-gradient(#fff 22%, #9cdcff 48%, #9869f4 52%, #fff 81%);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(2px 3px 0 #731ac9);
+    text-shadow: none;
+  }
+  .mur-enlarge,.mur-poster button {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: #130c1dcc;
+    border: 1px solid #ffffff60;
+    border-radius: 50%;
+    color: #fff;
+    cursor: pointer;
+    font: 24px/1 system-ui,sans-serif;
+  }
+  .mur-enlarge {position:absolute;bottom:12px;left:3%;z-index:2}
+  .mur-enlarge:hover,.mur-poster button:hover {background:#542e64}
+  html[data-mur-photo] .mur-enlarge {display:none}
+  .mur-poster {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    background: var(--mur-poster) center / contain no-repeat #050309ed;
+    cursor: zoom-out;
+  }
+  .mur-poster button {position:absolute;top:16px;right:16px}
+  .mur-poster::backdrop {background:#090512b0}
+
+  @media (max-width: 760px) {
+    html[data-mur-edition]:not([data-mur-photo]) body.schedule-page main .schedule-heading {
+      aspect-ratio: auto;
+      justify-content: flex-end;
+      padding: 34% 16px 15px;
+      background-color: #0c0611;
+    }
+    html[data-mur-edition]:not([data-mur-photo]) body.schedule-page main .schedule-heading::before {
+      background-position: top center;
+      background-size: 100% auto;
+      mask-image: linear-gradient(black 0 47%,transparent 69%);
+    }
+    html[data-mur-edition="bar"]:not([data-mur-photo]) body.schedule-page main .schedule-heading::before {
+      background-position: right top;
+      background-size: 140% auto;
+    }
+    html[data-mur-edition="bar"]:not([data-mur-photo]) body.schedule-page main .schedule-heading {padding-top:44%}
+    html[data-mur-edition]:not([data-mur-photo]) body.schedule-page main .schedule-heading .eyebrow {font-size:10px}
+    html[data-mur-edition]:not([data-mur-photo]) body.schedule-page main .schedule-heading h1 {
+      font-size:clamp(30px,8.5cqw,42px);
+      max-width:100%;
+      transform:none;
+    }
+    html[data-mur-edition="bar"]:not([data-mur-photo]) .mur-teacher-name {font-size:14px}
+    .mur-enlarge {left:auto;right:10px;bottom:12px}
+    html[data-mur-edition] .mur-diary-trigger {
+      width:44px;
+      height:44px;
+      padding:0;
+      font-size:0;
+    }
+    html[data-mur-edition] .mur-diary-trigger::after { content:"▦"; font-size:24px; }
+  }
+}
+@media print { .mur-enlarge,.mur-poster {display:none} }
+
+/* Keep the posters outside the page grid, including the teacher's two panels. */
+@media screen and (min-width: 1120px) {
+  html[data-mur-sides][data-mur-edition="bar"] {
+    --mur-limit: 1544px;
+    --mur-sprite-position: left;
+  }
+  html[data-mur-sides][data-mur-edition="crew"] {
+    --mur-limit: 1240px;
+    --mur-sprite-position: right;
+  }
+  html[data-mur-sides][data-mur-edition] body.schedule-page :is(main,.site-header,.public-footer) {
+    max-width: min(84%,var(--mur-limit));
+  }
+  html[data-mur-sides][data-mur-edition] body.schedule-page::before,
+  html[data-mur-sides][data-mur-edition] body.schedule-page::after {
+    --mur-margin: max(8%, calc((100% - var(--mur-limit)) / 2));
+    content: "";
+    position: fixed;
+    pointer-events: none;
+    user-select: none;
+    top: 48%;
+    width: min(var(--mur-margin), 25vh, 250px);
+    aspect-ratio: 1 / 3;
+    background: var(--mur-side-art) var(--mur-sprite-position) center / 200% 100% no-repeat;
+    filter: drop-shadow(0 0 12px color-mix(in srgb, var(--mur-glow) 25%, transparent));
+  }
+  html[data-mur-sides][data-mur-edition] body.schedule-page::before {
+    left: calc(var(--mur-margin) / 2);
+    transform: translate(-50%, -50%);
+  }
+  html[data-mur-sides][data-mur-edition] body.schedule-page::after {
+    right: calc(var(--mur-margin) / 2);
+    transform: translate(50%, -50%) scaleX(-1);
+  }
+}
